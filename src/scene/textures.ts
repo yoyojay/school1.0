@@ -584,30 +584,45 @@ export function createGrandPavilionPlaqueTexture(
   ctx.lineWidth = 3;
   ctx.strokeRect(18, 18, 988, 284);
 
-  // Main architectural serif headline
-  ctx.fillStyle = '#f6ebd9';
-  ctx.font = `600 92px ${FONT_SERIF}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(title, 492, 134);
+  // Main architectural serif headline (measured so seal stamp never overlaps)
+  ctx.font = `600 84px ${FONT_SERIF}`;
+  const titleW = ctx.measureText(title).width;
+  const sealW = 42;
+  const sealGap = 24;
+  const totalHeadW = titleW + sealGap + sealW;
+  const headStartX = (1024 - totalHeadW) / 2;
 
-  // Small red scholar seal stamp right beside title (just like Screenshot 2!)
+  ctx.fillStyle = '#f6ebd9';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(title, headStartX, 132);
+
+  // Small vermilion scholar seal stamp neatly flanking the title
+  const sealX = headStartX + titleW + sealGap;
   ctx.fillStyle = '#a83426';
-  ctx.fillRect(790, 108, 42, 46);
+  ctx.fillRect(sealX, 108, sealW, 46);
   ctx.strokeStyle = '#e5be78';
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(794, 112, 34, 38);
+  ctx.strokeRect(sealX + 4, 112, sealW - 8, 38);
   ctx.fillStyle = '#f9eed9';
+  ctx.textAlign = 'center';
   ctx.font = `700 20px ${FONT_SERIF}`;
-  ctx.fillText('藏', 811, 132);
+  ctx.fillText('藏', sealX + sealW / 2, 132);
 
-  // flanking gold lines + English subtitle
+  // Subtitle + auto-spaced flanking gold lines
+  ctx.font = `500 24px ${FONT_MONO}`;
+  const subW = ctx.measureText(subtitle).width;
+  const lineGap = 28;
+  const leftLineEnd = Math.max(86, 512 - subW / 2 - lineGap);
+  const rightLineStart = Math.min(938, 512 + subW / 2 + lineGap);
+  const lineLen = Math.max(40, leftLineEnd - 86);
+
   ctx.fillStyle = 'rgba(218, 174, 102, 0.72)';
-  ctx.fillRect(150, 232, 185, 2);
-  ctx.fillRect(689, 232, 185, 2);
+  ctx.fillRect(leftLineEnd - lineLen, 232, lineLen, 2);
+  ctx.fillRect(rightLineStart, 232, lineLen, 2);
 
   ctx.fillStyle = '#d9b578';
-  ctx.font = `500 26px ${FONT_MONO}`;
+  ctx.textAlign = 'center';
   ctx.fillText(subtitle, 512, 232);
 
   const tex = new THREE.CanvasTexture(canvas);

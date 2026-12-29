@@ -852,11 +852,11 @@ export function buildLibraryArchitecture(
   part3Face.position.set(0, 7.55, northZ + 0.48);
   proceduralGroup.add(part3Face);
 
-  // Monumental High Crown Frieze: "免费三节 · FREE 3 LESSONS" (Matches Screenshot 2!)
+  // Monumental High Crown Frieze: "YOJO 藏经阁 · YOJO AICADEMY"
   const crownTex = trackTex(
     createGrandPavilionPlaqueTexture(
-      '免费三节',
-      'FREE 3 LESSONS  ·  YOJO 藏经阁',
+      'YOJO 藏经阁',
+      'YOJO AICADEMY  ·  AI 知识图书馆',
       maxAnisotropy,
     ),
   );
