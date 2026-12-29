@@ -1,0 +1,6 @@
+{
+  "name": "YOJO 3D 知识图书馆",
+  "description": "YOJO 课程学习中心 3D 图书馆架构原型，涵盖免费大厅、69元启航入门、999元四章核心体系、7188元典藏阁与双引擎系统馆。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
